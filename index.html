@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人主页</title>
+    <style>
+        /* 全局样式：去掉默认边距，设置字体 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, "PingFang SC", sans-serif;
+            background: #f5f7fa;
+            color: #2c3e50;
+        }
+
+        /* 导航栏 */
+        header {
+            background: #2c3e50;
+            color: #fff;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        header nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        /* 主体：左右分栏 */
+        main {
+            display: flex;
+            max-width: 1000px;
+            margin: 40px auto;
+            gap: 20px;
+            padding: 0 20px;
+        }
+        .content {
+            flex: 2;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+        }
+        .sidebar {
+            flex: 1;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        /* 响应式：手机屏幕（小于 600px）时，分栏改成上下堆叠 */
+        @media (max-width: 600px) {
+            main {
+                flex-direction: column;
+            }
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        /* 页脚 */
+        footer {
+            background: #2c3e50;
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="logo">我的主页</div>
+        <nav>
+            <a href="#">首页</a>
+            <a href="#">我的项目</a>
+            <a href="#">联系我</a>
+        </nav>
+    </header>
+
+    <!-- 主体内容 -->
+    <main>
+        <section class="content">
+            <h1>你好！</h1>
+            <p>我是一个程序员，正在学做网站。</p>
+
+            <button id="toggleBtn">点我切换</button>
+            <p id="secret" style="display: none;">🎉 恭喜！你触发了第一段 JavaScript！</p>
+
+            <img src="https://picsum.photos/600/300" alt="示例图片" width="100%">
+        </section>
+
+        <aside class="sidebar">
+            <h2>程序员</h2>
+            <p>一位勤奋的程序员。</p>
+            <p><a href="https://www.baidu.com" target="_blank">点我去百度</a></p>
+        </aside>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 个人主页</p>
+    </footer>
+
+    <script>
+        // 找到按钮和要切换的文字
+        var btn = document.getElementById("toggleBtn");
+        var secret = document.getElementById("secret");
+
+        // 点击按钮时，切换文字的显示/隐藏
+        btn.addEventListener("click", function () {
+            if (secret.style.display === "none") {
+                secret.style.display = "block";
+            } else {
+                secret.style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>
