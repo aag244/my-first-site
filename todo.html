@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>待办清单</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, "PingFang SC", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .todo-box {
+            background: #fff;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            padding: 30px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        /* 输入区 */
+        .input-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        #taskInput {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        #addBtn {
+            background: #667eea;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        #addBtn:hover {
+            background: #5a6fd6;
+        }
+
+        /* 任务列表 */
+        #taskList {
+            list-style: none;
+        }
+        #taskList li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        #taskList li span {
+            flex: 1;
+            font-size: 16px;
+        }
+        /* 已完成的任务：划线 + 变灰 */
+        #taskList li.done span {
+            text-decoration: line-through;
+            color: #aaa;
+        }
+        .del-btn {
+            background: #ff6b6b;
+            color: #fff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .del-btn:hover {
+            background: #ee5253;
+        }
+    </style>
+</head>
+<body>
+    <div class="todo-box">
+        <h1>📝 待办清单</h1>
+
+        <!-- 输入区 -->
+        <div class="input-row">
+            <input type="text" id="taskInput" placeholder="输入要做的事...">
+            <button id="addBtn">添加</button>
+        </div>
+
+        <!-- 任务列表 -->
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        // 找到输入框、添加按钮、任务列表
+        var taskInput = document.getElementById("taskInput");
+        var addBtn = document.getElementById("addBtn");
+        var taskList = document.getElementById("taskList");
+
+        // 功能1：添加任务
+        addBtn.addEventListener("click", function () {
+            var text = taskInput.value.trim();  // 获取输入内容，去掉首尾空格
+            if (text === "") {
+                alert("请先输入要做的事！");
+                return;
+            }
+            addTask(text);
+            taskInput.value = "";  // 清空输入框
+        });
+
+        // 定义一个函数：往列表里加一条任务
+        function addTask(text) {
+            // 创建 li 元素
+            var li = document.createElement("li");
+
+            // 创建勾选框
+            var checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+
+            // 创建任务文字
+            var span = document.createElement("span");
+            span.textContent = text;
+
+            // 创建删除按钮
+            var delBtn = document.createElement("button");
+            delBtn.textContent = "删除";
+            delBtn.className = "del-btn";
+
+            // 功能2：勾选完成（切换划线样式）
+            checkbox.addEventListener("change", function () {
+                li.classList.toggle("done", checkbox.checked);
+            });
+
+            // 功能3：删除任务
+            delBtn.addEventListener("click", function () {
+                li.remove();
+            });
+
+            // 把勾选框、文字、删除按钮装进 li
+            li.appendChild(checkbox);
+            li.appendChild(span);
+            li.appendChild(delBtn);
+
+            // 把 li 放进列表
+            taskList.appendChild(li);
+        }
+    </script>
+</body>
+</html>
